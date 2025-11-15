@@ -1,0 +1,26 @@
+[package]
+name = "anitr-cli" # Package name 
+author = "mmapro12" # Author 
+version = "4.5.4" # Version(X.Y.Z)
+desc = "Terminalde Türkçe altyazılı anime arama ve izleme aracı"# Description
+deps = ["golang", "git", "make", "mpv", "rofi", "yt-dlp"] # Dependencies
+
+[source]
+repotype = "OFFICAL"       # Type of project
+                        # CORE:  Packages for dur system
+                        # OFFICAL:  Dur's Offical repo(s)
+                        # COMM: Packages created by community
+sourcetype = "GITHUB" # Source type (now the only valid value is: GITHUB)
+source = "https://github.com/axrona/anitr-cli/archive/refs/tags/v4.5.4.tar.gz" # the .tar.gz source 
+hash = "ec698c61dd9166bc2d85a56e3ae6457320448b6d55d158666733aee7b2ad1414"    # sha256sum of .tar.gz
+
+[build]
+command = """
+make build-linux
+""" # Command that builds the project 
+
+post_inst = """
+""" # Some configs after install 
+
+binlink = ["anitr-cli::./build/anitr-cli-linux-x86_64"] # Linking the binary files (command_name::binary_path)
+

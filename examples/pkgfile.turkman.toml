@@ -1,0 +1,31 @@
+[package]
+name = "turkman" # Package name 
+author = "mmapro12" # Author 
+version = "0.8.0" # Version(X.Y.Z)
+desc = "Linux komutlarının man sayfalarını Türkçe olarak okuyabilmesini sağlayan bir araçtır." # Description
+deps = ["python3", "python3-pip", "manpages-tr", "curl", "upx"] # Dependencies
+
+[source]
+repotype = "OFFICAL"       # Type of project
+                        # CORE:  Packages for dur system
+                        # OFFICAL:  Dur's Offical repo(s)
+                        # COMM: Packages created by community
+sourcetype = "GITHUB" # Source type (now the only valid value is: GITHUB)
+source = "https://github.com/mmapro12/turkman/archive/refs/tags/v0.8.0.tar.gz" # the .tar.gz source 
+hash = "55bd7fd2fc8289db14e305c410dcf42f5357b6c8b80a3fb39f5d35dd9a65d84a"    # sha256sum of .tar.gz
+
+[build]
+command = """
+python3 -m venv venv 
+source venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+pyinstaller --onedir --strip --clean --noconfirm --upx-dir=/usr/bin main.py
+""" # Command that builds the project 
+
+post_inst = """
+turkman db sync
+""" # Some configs after install 
+
+binlink = ["turkman::dist/main/main"] # Linking the binary files (command_name::binary_path)
+
